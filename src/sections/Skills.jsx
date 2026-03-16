@@ -19,7 +19,8 @@ import {
   SiTypescript,
   SiPostgresql,
   SiPrisma,
-  SiCloudflare
+  SiCloudflare,
+  SiFigma
 } from 'react-icons/si';
 
 const skillCategories = [
@@ -31,7 +32,8 @@ const skillCategories = [
       { name: 'TypeScript', icon: SiTypescript, color: 'text-blue-600', level: 78 },
       { name: 'HTML5', icon: FaHtml5, color: 'text-orange-500', level: 95 },
       { name: 'CSS3', icon: FaCss3Alt, color: 'text-blue-600', level: 90 },
-      { name: 'Tailwind CSS', icon: SiTailwindcss, color: 'text-cyan-500', level: 88 }
+      { name: 'Tailwind CSS', icon: SiTailwindcss, color: 'text-cyan-500', level: 88 },
+      { name: 'Figma', icon: SiFigma, color: 'text-pink-500', level: 80 },
     ]
   },
   {
