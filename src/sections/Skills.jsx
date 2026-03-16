@@ -15,7 +15,11 @@ import {
   SiMongodb, 
   SiExpress, 
   SiZod,
-  SiPostman
+  SiPostman,
+  SiTypescript,
+  SiPostgresql,
+  SiPrisma,
+  SiCloudflare
 } from 'react-icons/si';
 
 const skillCategories = [
@@ -24,6 +28,7 @@ const skillCategories = [
     skills: [
       { name: 'React', icon: FaReact, color: 'text-blue-500', level: 90 },
       { name: 'JavaScript', icon: FaJsSquare, color: 'text-yellow-500', level: 85 },
+      { name: 'TypeScript', icon: SiTypescript, color: 'text-blue-600', level: 78 },
       { name: 'HTML5', icon: FaHtml5, color: 'text-orange-500', level: 95 },
       { name: 'CSS3', icon: FaCss3Alt, color: 'text-blue-600', level: 90 },
       { name: 'Tailwind CSS', icon: SiTailwindcss, color: 'text-cyan-500', level: 88 }
@@ -35,6 +40,8 @@ const skillCategories = [
       { name: 'Node.js', icon: FaNodeJs, color: 'text-green-600', level: 85 },
       { name: 'Express.js', icon: SiExpress, color: 'text-gray-700', level: 80 },
       { name: 'MongoDB', icon: SiMongodb, color: 'text-green-600', level: 82 },
+      { name: 'PostgreSQL', icon: SiPostgresql, color: 'text-blue-700', level: 78 },
+      { name: 'Prisma ORM', icon: SiPrisma, color: 'text-gray-800', level: 78 },
       { name: 'Zod', icon: SiZod, color: 'text-purple-600', level: 75 }
     ]
   },
@@ -44,7 +51,8 @@ const skillCategories = [
       { name: 'Git', icon: FaGitAlt, color: 'text-red-600', level: 85 },
       { name: 'GitHub', icon: FaGithub, color: 'text-gray-800', level: 90 },
       { name: 'Docker', icon: FaDocker, color: 'text-blue-600', level: 70 },
-      { name: 'Postman', icon: SiPostman, color: 'text-orange-600', level: 85 }
+      { name: 'Postman', icon: SiPostman, color: 'text-orange-600', level: 85 },
+      { name: 'Cloudflare', icon: SiCloudflare, color: 'text-orange-500', level: 70 }
     ]
   }
 ];
@@ -162,14 +170,13 @@ export default function Skills({ setActiveSection }) {
             </p>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
             {[
-              { name: 'TypeScript', icon: '📘' },
               { name: 'Next.js', icon: '⚡' },
               { name: 'AWS', icon: '☁️' },
               { name: 'GraphQL', icon: '🔗' },
               { name: 'Redis', icon: '🔴' },
-              { name: 'PostgreSQL', icon: '🐘' }
+              { name: 'Kubernetes', icon: '🚢' },
             ].map((tech, index) => (
               <div
                 key={index}

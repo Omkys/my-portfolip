@@ -4,6 +4,7 @@ export default function NavButtons({ setShowSection }) {
   const sectionLabels = {
     'projects': '🚀 Projects',
     'skills': '🛠️ Skills',
+    'experience': '💼 Experience',
     //'certificates': '🎖️ Certifications',
     //'education': '🎓 Education'
   };

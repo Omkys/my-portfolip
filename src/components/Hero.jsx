@@ -98,6 +98,12 @@ export default function Hero({ setActiveSection }) {
                 👨💻 About Me
               </Link>
               <Link
+                to="/experience"
+                className="text-sm bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg transition-colors font-medium"
+              >
+                💼 Experience
+              </Link>
+              <Link
                 to="/skills"
                 className="text-sm bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-300 px-4 py-2 rounded-lg transition-colors font-medium"
               >

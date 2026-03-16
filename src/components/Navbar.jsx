@@ -1,4 +1,4 @@
-import { User, Briefcase, Code, Mail, Award, Menu, X } from 'lucide-react';
+import { User, Briefcase, Code, Mail, Award, Menu, X, Building2 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { useState } from 'react';
 
@@ -8,6 +8,7 @@ export default function Navbar() {
 
   const navItems = [
     { id: 'about', label: 'About', icon: User, path: '/' },
+    { id: 'experience', label: 'Experience', icon: Building2, path: '/experience' },
     { id: 'projects', label: 'Projects', icon: Briefcase, path: '/projects' },
     { id: 'skills', label: 'Skills', icon: Code, path: '/skills' },
     { id: 'certificates', label: 'Certificates', icon: Award, path: '/certificates' },

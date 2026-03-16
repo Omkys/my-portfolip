@@ -7,6 +7,7 @@ import Skills from './sections/Skills';
 import ContactMe from './sections/Contactme';
 import Certificate from './sections/certificate';
 import AboutMe from './sections/AboutMe';
+import Experience from './sections/Experience';
 import Footer from './components/Footer';
 import LoadingSpinner from './components/LoadingSpinner';
 import { Toaster } from 'react-hot-toast';
@@ -56,6 +57,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Hero />} />
             <Route path="/about" element={<AboutMe />} />
+            <Route path="/experience" element={<Experience />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/skills" element={<Skills />} />
             <Route path="/certificates" element={<Certificate />} />
