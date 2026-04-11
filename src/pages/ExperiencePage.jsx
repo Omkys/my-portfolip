@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Briefcase, Calendar, MapPin, ExternalLink } from 'lucide-react';
+import { Briefcase, Calendar, ExternalLink } from 'lucide-react';
 
 const experiences = [
   {
@@ -40,7 +40,6 @@ const colorMap = {
     border: 'border-blue-200',
     icon: 'bg-blue-100 text-blue-600',
     tag: 'bg-blue-50 text-blue-700',
-    ring: 'ring-blue-500',
   },
   indigo: {
     badge: 'bg-indigo-100 text-indigo-700',
@@ -48,68 +47,72 @@ const colorMap = {
     border: 'border-indigo-200',
     icon: 'bg-indigo-100 text-indigo-600',
     tag: 'bg-indigo-50 text-indigo-700',
-    ring: 'ring-indigo-500',
   },
 };
 
-export default function Experience() {
+export default function ExperiencePage() {
   return (
-    <section className="min-h-screen py-16 px-4 bg-white">
-      <div className="max-w-4xl mx-auto mb-8">
+    <section className="min-h-[calc(100vh-4rem)] bg-white px-4 py-16">
+      <div className="mx-auto mb-8 max-w-4xl">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors font-medium"
+          className="inline-flex items-center gap-2 font-medium text-slate-600 transition-colors hover:text-blue-600"
         >
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
-          Back to Home
+          Back to home
         </Link>
       </div>
 
-      <div className="max-w-4xl mx-auto">
+      <div className="mx-auto max-w-4xl">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.5 }}
+          className="mb-16 text-center"
         >
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Experience</h1>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <h1 className="mb-4 text-4xl font-bold text-slate-900 md:text-5xl">Experience</h1>
+          <p className="mx-auto max-w-2xl text-lg text-slate-600">
             My professional journey building real-world, production-grade applications.
           </p>
         </motion.div>
 
         <div className="relative">
-          {/* Timeline line */}
-          <div className="absolute left-6 top-0 bottom-0 w-0.5 bg-gray-200 hidden sm:block" />
+          <div className="absolute bottom-0 left-6 top-0 hidden w-0.5 bg-slate-200 sm:block" aria-hidden />
 
           <div className="space-y-10">
             {experiences.map((exp, index) => {
               const c = colorMap[exp.color];
               return (
                 <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
+                  key={`${exp.company}-${exp.role}`}
+                  initial={{ opacity: 0, y: 24 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.15 }}
+                  transition={{ duration: 0.5, delay: index * 0.12 }}
                   className="relative sm:pl-16"
                 >
-                  {/* Timeline dot */}
-                  <div className={`absolute left-4 top-6 w-4 h-4 rounded-full ${c.dot} border-4 border-white shadow hidden sm:block`} />
+                  <div
+                    className={`absolute left-4 top-6 hidden h-4 w-4 rounded-full border-4 border-white shadow sm:block ${c.dot}`}
+                    aria-hidden
+                  />
 
-                  <div className={`bg-white rounded-2xl border ${c.border} shadow-md hover:shadow-xl transition-shadow duration-300 p-8`}>
-                    {/* Header */}
-                    <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
+                  <div
+                    className={`rounded-2xl border bg-white p-8 shadow-md transition-shadow duration-300 hover:shadow-xl ${c.border}`}
+                  >
+                    <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
                       <div className="flex items-start gap-4">
-                        <div className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${c.icon}`}>
-                          <Briefcase className="w-6 h-6" />
+                        <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl ${c.icon}`}>
+                          <Briefcase className="h-6 w-6" />
                         </div>
                         <div>
-                          <h3 className="text-xl font-bold text-gray-900">{exp.role}</h3>
-                          <p className="text-gray-700 font-semibold">{exp.company}</p>
-                          <div className="flex flex-wrap items-center gap-3 mt-1 text-sm text-gray-500">
-                            <span className="flex items-center gap-1"><Calendar className="w-3.5 h-3.5" />{exp.duration}</span>
+                          <h2 className="text-xl font-bold text-slate-900">{exp.role}</h2>
+                          <p className="font-semibold text-slate-700">{exp.company}</p>
+                          <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-slate-500">
+                            <span className="flex items-center gap-1">
+                              <Calendar className="h-3.5 w-3.5" />
+                              {exp.duration}
+                            </span>
                             {exp.liveProject && (
                               <a
                                 href={exp.liveProject.url}
@@ -117,30 +120,30 @@ export default function Experience() {
                                 rel="noopener noreferrer"
                                 className="flex items-center gap-1 text-blue-600 hover:underline"
                               >
-                                <ExternalLink className="w-3.5 h-3.5" />
+                                <ExternalLink className="h-3.5 w-3.5" />
                                 Live: {exp.liveProject.label}
                               </a>
                             )}
                           </div>
                         </div>
                       </div>
-                      <span className={`text-xs font-semibold px-3 py-1 rounded-full ${c.badge}`}>{exp.type}</span>
+                      <span className={`rounded-full px-3 py-1 text-xs font-semibold ${c.badge}`}>{exp.type}</span>
                     </div>
 
-                    {/* Bullet Points */}
-                    <ul className="space-y-3 mb-6">
+                    <ul className="mb-6 space-y-3">
                       {exp.points.map((point, i) => (
-                        <li key={i} className="flex gap-3 text-gray-600 text-sm leading-relaxed">
-                          <span className={`mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 ${c.dot}`} />
+                        <li key={i} className="flex gap-3 text-sm leading-relaxed text-slate-600">
+                          <span className={`mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full ${c.dot}`} />
                           {point}
                         </li>
                       ))}
                     </ul>
 
-                    {/* Tech Tags */}
                     <div className="flex flex-wrap gap-2">
                       {exp.tech.map((t, i) => (
-                        <span key={i} className={`text-xs font-medium px-3 py-1 rounded-full ${c.tag}`}>{t}</span>
+                        <span key={i} className={`rounded-full px-3 py-1 text-xs font-medium ${c.tag}`}>
+                          {t}
+                        </span>
                       ))}
                     </div>
                   </div>
