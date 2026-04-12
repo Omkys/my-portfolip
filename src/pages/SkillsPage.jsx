@@ -21,6 +21,8 @@ import {
   SiPrisma,
   SiCloudflare,
   SiFigma,
+  SiSupabase,
+  SiNextdotjs,
 } from 'react-icons/si';
 
 const skillCategories = [
@@ -28,6 +30,7 @@ const skillCategories = [
     title: 'Frontend Development',
     skills: [
       { name: 'React', icon: FaReact, color: 'text-blue-500' },
+      { name: 'Next.js', icon: SiNextdotjs, color: 'text-slate-900' },
       { name: 'JavaScript', icon: FaJsSquare, color: 'text-yellow-500' },
       { name: 'TypeScript', icon: SiTypescript, color: 'text-blue-600' },
       { name: 'HTML5', icon: FaHtml5, color: 'text-orange-500' },
@@ -43,6 +46,7 @@ const skillCategories = [
       { name: 'Express.js', icon: SiExpress, color: 'text-gray-700' },
       { name: 'MongoDB', icon: SiMongodb, color: 'text-green-600' },
       { name: 'PostgreSQL', icon: SiPostgresql, color: 'text-blue-700' },
+      { name: 'Supabase', icon: SiSupabase, color: 'text-emerald-500' },
       { name: 'Prisma ORM', icon: SiPrisma, color: 'text-gray-800' },
       { name: 'Zod', icon: SiZod, color: 'text-purple-600' },
     ],
@@ -60,7 +64,6 @@ const skillCategories = [
 ];
 
 const learning = [
-  { name: 'Next.js', icon: '⚡' },
   { name: 'AWS', icon: '☁️' },
   { name: 'GraphQL', icon: '🔗' },
   { name: 'Redis', icon: '🔴' },
