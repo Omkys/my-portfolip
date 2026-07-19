@@ -23,11 +23,14 @@ import {
   SiFigma,
   SiSupabase,
   SiNextdotjs,
+  SiOpenai,
+  SiAnthropic,
 } from 'react-icons/si';
 
 const skillCategories = [
   {
     title: 'Frontend Development',
+    emoji: '🎨',
     skills: [
       { name: 'React', icon: FaReact, color: 'text-blue-500' },
       { name: 'Next.js', icon: SiNextdotjs, color: 'text-slate-900' },
@@ -41,6 +44,7 @@ const skillCategories = [
   },
   {
     title: 'Backend Development',
+    emoji: '⚙️',
     skills: [
       { name: 'Node.js', icon: FaNodeJs, color: 'text-green-600' },
       { name: 'Express.js', icon: SiExpress, color: 'text-gray-700' },
@@ -53,14 +57,23 @@ const skillCategories = [
   },
   {
     title: 'Tools & Technologies',
+    emoji: '🛠️',
     skills: [
       { name: 'Git', icon: FaGitAlt, color: 'text-red-600' },
       { name: 'GitHub', icon: FaGithub, color: 'text-gray-800' },
+      { name: 'VS Code', icon: null, color: 'text-blue-500', emoji: '💙' },
       { name: 'Docker', icon: FaDocker, color: 'text-blue-600' },
       { name: 'Postman', icon: SiPostman, color: 'text-orange-600' },
       { name: 'Cloudflare', icon: SiCloudflare, color: 'text-orange-500' },
     ],
   },
+];
+
+const aiTools = [
+  { name: 'Cursor', icon: null, color: 'text-slate-700', emoji: '⌨️' },
+  { name: 'ChatGPT', icon: SiOpenai, color: 'text-emerald-600' },
+  { name: 'Claude', icon: SiAnthropic, color: 'text-orange-600' },
+  { name: 'Antigravity', icon: null, color: 'text-violet-600', emoji: '🚀' },
 ];
 
 const learning = [
@@ -98,7 +111,8 @@ export default function SkillsPage() {
           </p>
         </motion.div>
 
-        <div className="mb-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {/* Skill Categories + AI Tools in same grid */}
+        <div className="mb-8 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {skillCategories.map((category, categoryIndex) => (
             <motion.div
               key={category.title}
@@ -109,33 +123,63 @@ export default function SkillsPage() {
             >
               <div className="mb-8 text-center">
                 <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-xl">
-                  {categoryIndex === 0 ? '🎨' : categoryIndex === 1 ? '⚙️' : '🛠️'}
+                  {category.emoji}
                 </div>
                 <h2 className="text-xl font-bold text-slate-900">{category.title}</h2>
               </div>
               <div className="space-y-4">
                 {category.skills.map((skill) => (
                   <div key={skill.name} className="flex items-center gap-3">
-                    <skill.icon className={`text-lg ${skill.color}`} />
+                    {skill.icon ? (
+                      <skill.icon className={`text-lg ${skill.color}`} />
+                    ) : (
+                      <span className="text-lg">{skill.emoji}</span>
+                    )}
                     <span className="font-medium text-slate-800">{skill.name}</span>
                   </div>
                 ))}
               </div>
             </motion.div>
           ))}
+
+          {/* AI Tools card */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.24 }}
+            className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-shadow hover:shadow-lg"
+          >
+            <div className="mb-8 text-center">
+              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 text-xl">🤖</div>
+              <h2 className="text-xl font-bold text-slate-900">AI Tools</h2>
+            </div>
+            <div className="space-y-4">
+              {aiTools.map((tool) => (
+                <div key={tool.name} className="flex items-center gap-3">
+                  {tool.icon ? (
+                    <tool.icon className={`text-lg ${tool.color}`} />
+                  ) : (
+                    <span className="text-lg">{tool.emoji}</span>
+                  )}
+                  <span className="font-medium text-slate-800">{tool.name}</span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </div>
 
+        {/* Currently Learning */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25, duration: 0.5 }}
+          transition={{ delay: 0.3, duration: 0.5 }}
           className="rounded-2xl border border-slate-200 bg-white p-8"
         >
           <div className="mb-8 text-center">
             <h2 className="mb-4 text-2xl font-bold text-slate-900">Currently learning</h2>
             <p className="text-slate-600">Expanding my expertise with emerging technologies</p>
           </div>
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {learning.map((tech) => (
               <div
                 key={tech.name}

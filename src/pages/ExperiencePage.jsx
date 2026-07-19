@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Briefcase, Calendar, ExternalLink } from 'lucide-react';
+import { Briefcase, Calendar, ExternalLink, Code2 } from 'lucide-react';
 
 const experiences = [
   {
@@ -18,6 +18,37 @@ const experiences = [
       'Collaborated in an Agile development environment, contributing to sprint planning, technical design discussions, and iterative delivery of production-ready features.',
     ],
     tech: ['React.js', 'Node.js', 'Express.js', 'PostgreSQL', 'Prisma', 'JWT', 'RBAC', 'MongoDB'],
+  },
+  {
+    role: 'Freelance Full Stack Developer',
+    company: 'Self-Employed',
+    duration: "Apr'2026 – Present",
+    type: 'Freelance',
+    color: 'violet',
+    projects: [
+      {
+        name: 'Mess Management System',
+        client: 'Ruchira Foods',
+        date: "June'2026",
+        live: 'https://ruchira-foods.vercel.app/',
+        points: [
+          'Developed a responsive admin dashboard for a restaurant and mess management system featuring Dine-In, Takeaway, and Delivery workflows.',
+          'Built customer, POS billing, receipt generation, order tracking, and monthly subscription management using React.js, Supabase PostgreSQL, and Tailwind CSS.',
+        ],
+        tech: ['React.js', 'Supabase', 'PostgreSQL', 'Tailwind CSS'],
+      },
+      {
+        name: 'Lawn Booking Website',
+        client: 'Raj Lawns',
+        date: "Apr'2026",
+        live: 'https://lawn-rho.vercel.app/',
+        points: [
+          'Developed a responsive website for a lawn/event venue showcasing services, galleries, and booking information using React.js and Tailwind CSS.',
+          'Implemented dynamic content management for services, images, and contact information while optimizing performance across desktop and mobile devices.',
+        ],
+        tech: ['React.js', 'Tailwind CSS', 'Supabase'],
+      },
+    ],
   },
   {
     role: 'Full Stack Developer',
@@ -40,6 +71,17 @@ const colorMap = {
     border: 'border-blue-200',
     icon: 'bg-blue-100 text-blue-600',
     tag: 'bg-blue-50 text-blue-700',
+    projectCard: 'bg-blue-50/50 border-blue-100',
+    liveBtn: 'bg-blue-600 hover:bg-blue-700',
+  },
+  violet: {
+    badge: 'bg-violet-100 text-violet-700',
+    dot: 'bg-violet-600',
+    border: 'border-violet-200',
+    icon: 'bg-violet-100 text-violet-600',
+    tag: 'bg-violet-50 text-violet-700',
+    projectCard: 'bg-violet-50/50 border-violet-100',
+    liveBtn: 'bg-violet-600 hover:bg-violet-700',
   },
   indigo: {
     badge: 'bg-indigo-100 text-indigo-700',
@@ -47,6 +89,8 @@ const colorMap = {
     border: 'border-indigo-200',
     icon: 'bg-indigo-100 text-indigo-600',
     tag: 'bg-indigo-50 text-indigo-700',
+    projectCard: 'bg-indigo-50/50 border-indigo-100',
+    liveBtn: 'bg-indigo-600 hover:bg-indigo-700',
   },
 };
 
@@ -97,9 +141,8 @@ export default function ExperiencePage() {
                     aria-hidden
                   />
 
-                  <div
-                    className={`rounded-2xl border bg-white p-8 shadow-md transition-shadow duration-300 hover:shadow-xl ${c.border}`}
-                  >
+                  <div className={`rounded-2xl border bg-white p-8 shadow-md transition-shadow duration-300 hover:shadow-xl ${c.border}`}>
+                    {/* Header */}
                     <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
                       <div className="flex items-start gap-4">
                         <div className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl ${c.icon}`}>
@@ -108,44 +151,75 @@ export default function ExperiencePage() {
                         <div>
                           <h2 className="text-xl font-bold text-slate-900">{exp.role}</h2>
                           <p className="font-semibold text-slate-700">{exp.company}</p>
-                          <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-slate-500">
-                            <span className="flex items-center gap-1">
-                              <Calendar className="h-3.5 w-3.5" />
-                              {exp.duration}
-                            </span>
-                            {exp.liveProject && (
-                              <a
-                                href={exp.liveProject.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center gap-1 text-blue-600 hover:underline"
-                              >
-                                <ExternalLink className="h-3.5 w-3.5" />
-                                Live: {exp.liveProject.label}
-                              </a>
-                            )}
-                          </div>
+                          <span className="mt-1 flex items-center gap-1 text-sm text-slate-500">
+                            <Calendar className="h-3.5 w-3.5" />
+                            {exp.duration}
+                          </span>
                         </div>
                       </div>
                       <span className={`rounded-full px-3 py-1 text-xs font-semibold ${c.badge}`}>{exp.type}</span>
                     </div>
 
-                    <ul className="mb-6 space-y-3">
-                      {exp.points.map((point, i) => (
-                        <li key={i} className="flex gap-3 text-sm leading-relaxed text-slate-600">
-                          <span className={`mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full ${c.dot}`} />
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="flex flex-wrap gap-2">
-                      {exp.tech.map((t, i) => (
-                        <span key={i} className={`rounded-full px-3 py-1 text-xs font-medium ${c.tag}`}>
-                          {t}
-                        </span>
-                      ))}
-                    </div>
+                    {/* Freelance: project cards */}
+                    {exp.projects ? (
+                      <div className="space-y-5">
+                        {exp.projects.map((proj, pi) => (
+                          <div key={pi} className={`rounded-xl border p-5 ${c.projectCard}`}>
+                            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                              <div>
+                                <div className="flex items-center gap-2">
+                                  <Code2 className={`h-4 w-4 ${c.icon.split(' ')[1]}`} />
+                                  <h3 className="font-bold text-slate-900">{proj.name}</h3>
+                                  <span className="text-sm text-slate-500">— {proj.client}</span>
+                                </div>
+                                <span className="mt-0.5 flex items-center gap-1 text-xs text-slate-400">
+                                  <Calendar className="h-3 w-3" />
+                                  {proj.date}
+                                </span>
+                              </div>
+                              <a
+                                href={proj.live}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-medium text-white transition-colors ${c.liveBtn}`}
+                              >
+                                <ExternalLink className="h-3.5 w-3.5" />
+                                Live
+                              </a>
+                            </div>
+                            <ul className="mb-4 space-y-2">
+                              {proj.points.map((pt, i) => (
+                                <li key={i} className="flex gap-2.5 text-sm leading-relaxed text-slate-600">
+                                  <span className={`mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full ${c.dot}`} />
+                                  {pt}
+                                </li>
+                              ))}
+                            </ul>
+                            <div className="flex flex-wrap gap-2">
+                              {proj.tech.map((t, i) => (
+                                <span key={i} className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${c.tag}`}>{t}</span>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <>
+                        <ul className="mb-6 space-y-3">
+                          {exp.points.map((point, i) => (
+                            <li key={i} className="flex gap-3 text-sm leading-relaxed text-slate-600">
+                              <span className={`mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full ${c.dot}`} />
+                              {point}
+                            </li>
+                          ))}
+                        </ul>
+                        <div className="flex flex-wrap gap-2">
+                          {exp.tech.map((t, i) => (
+                            <span key={i} className={`rounded-full px-3 py-1 text-xs font-medium ${c.tag}`}>{t}</span>
+                          ))}
+                        </div>
+                      </>
+                    )}
                   </div>
                 </motion.div>
               );
