@@ -142,7 +142,7 @@ export default function HomePage() {
                 <Github className="h-5 w-5" />
               </a>
               <a
-                href="https://www.linkedin.com/in/onkar-bobde-770354286/"
+                href="https://www.linkedin.com/in/onkar-bobde-"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-full bg-white p-3 text-slate-600 shadow-md transition hover:text-blue-600"
