@@ -131,7 +131,7 @@ export default function ContactPage() {
                     <Github className="h-6 w-6 text-slate-600" />
                   </a>
                   <a
-                    href="https://www.linkedin.com/in/onkar-bobde-770354286/"
+                    href="https://www.linkedin.com/in/onkar-bobde-"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-100 transition-colors hover:bg-blue-200"
